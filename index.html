@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MADA ICON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:#140d14;
+font-family:'Montserrat',sans-serif;
+overflow-x:hidden;
+color:#fff5fb;
+background-image:
+radial-gradient(circle at top left, rgba(255,255,255,0.7), transparent 30%),
+linear-gradient(135deg,#120b12,#1f1020,#2b1326,#4a1d37,#1a111d);
+}
+
+.pattern{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+background-image:
+repeating-linear-gradient(45deg, rgba(255,255,255,0.15) 0px, rgba(255,255,255,0.15) 2px, transparent 2px, transparent 12px), radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+z-index:-1;
+opacity:0.3;
+}
+
+header{
+height:100vh;
+background:
+linear-gradient(rgba(25,10,20,0.45),rgba(25,10,20,0.55)),
+url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=2000&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+header::after{
+content:'';
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:120px;
+background:linear-gradient(to top,#f8f0f4,transparent);
+}
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(12px);
+padding:14px 30px;
+border-radius:50px;
+border:1px solid rgba(255,255,255,0.3);
+z-index:999;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+nav a{
+text-decoration:none;
+color:#f8f8f8;
+font-weight:600;
+letter-spacing:1px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ffd1ea;
+}
+
+.hero-title{
+font-family:'Great Vibes',cursive;
+font-size:8rem;
+color:#f8f8f8;
+text-shadow:0 0 20px rgba(255,255,255,0.5);
+animation:float 3s ease-in-out infinite;
+}
+
+.hero-text{
+max-width:750px;
+font-size:1.2rem;
+line-height:1.8;
+margin-top:10px;
+color:#fff5fa;
+}
+
+.sparkles{
+font-size:2rem;
+margin-top:20px;
+animation:blink 2s infinite;
+}
+
+section{
+padding:110px 8%;
+position:relative;
+}
+
+.section-title{
+font-family:'Cormorant Garamond',serif;
+font-size:4rem;
+text-align:center;
+margin-bottom:25px;
+color:#e6e6e6;
+}
+
+.about-box{
+max-width:1000px;
+margin:auto;
+background:rgba(255,255,255,0.6);
+padding:50px;
+border-radius:35px;
+backdrop-filter:blur(12px);
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+line-height:2;
+font-size:1.08rem;
+position:relative;
+overflow:hidden;
+}
+
+.about-box::before{
+content:'lace';
+position:absolute;
+right:-20px;
+top:-10px;
+font-family:'Great Vibes',cursive;
+font-size:8rem;
+color:rgba(255,192,203,0.25);
+transform:rotate(-15deg);
+}
+
+.trend-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.trend-card{
+background:rgba(34,18,32,0.9);
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+transition:0.4s;
+position:relative;
+overflow:hidden;
+}
+
+.trend-card{
+border:1px solid rgba(255,255,255,0.08);
+background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.03));
+}
+
+.trend-card:hover{
+transform:translateY(-10px) rotate(-1deg);
+}
+
+.trend-card h3{
+margin-bottom:15px;
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+margin-top:50px;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+border-radius:28px;
+height:420px;
+cursor:pointer;
+box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+.gallery-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.7s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.12) rotate(2deg);
+filter:brightness(0.7);
+}
+
+.overlay{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+padding:25px;
+background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);
+color:#f8f8f8;
+opacity:0;
+transition:0.5s;
+}
+
+.gallery-item:hover .overlay{
+opacity:1;
+}
+
+.overlay h2{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:2000;
+}
+
+.popup-content{
+background:rgba(34,18,32,0.9);
+max-width:700px;
+padding:40px;
+border-radius:30px;
+text-align:center;
+animation:popup 0.5s ease;
+position:relative;
+}
+
+.popup-content img{
+width:100%;
+border-radius:20px;
+margin-bottom:20px;
+height:350px;
+object-fit:cover;
+}
+
+.close-btn{
+position:absolute;
+top:15px;
+right:20px;
+font-size:2rem;
+cursor:pointer;
+}
+
+.icons-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:50px;
+}
+
+.icon-card{
+background:rgba(255,255,255,0.75);
+padding:35px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.4s;
+}
+
+.icon-card:hover{
+transform:scale(1.04);
+}
+
+.icon-card h3{
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.links{
+display:flex;
+justify-content:center;
+gap:25px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.links a{
+text-decoration:none;
+padding:16px 26px;
+background:linear-gradient(135deg,#ff5ca8,#d63384,#7b2cbf);
+color:#f8f8f8;
+border-radius:40px;
+transition:0.4s;
+font-weight:600;
+}
+
+.links a:hover{
+background:linear-gradient(135deg,#ffffff,#ffd6eb);
+color:#2b1326;
+transform:translateY(-5px);
+}
+
+.contact-box{
+max-width:800px;
+margin:auto;
+background:rgba(34,18,32,0.9);
+padding:50px;
+border-radius:35px;
+box-shadow:0 10px 35px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.contact-box p{
+margin:18px 0;
+font-size:1.1rem;
+}
+
+footer{
+padding:40px;
+text-align:center;
+background:linear-gradient(90deg,#1a0f18,#2e112d,#170d18);
+color:#ffe7f3;
+font-size:1rem;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0px);}
+}
+
+@keyframes blink{
+0%,100%{opacity:1;}
+50%{opacity:0.4;}
+}
+
+@keyframes popup{
+from{transform:scale(0.7);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.diamonds::before{
+content:'✦ ✧ 💎 ✦ ✧ 💎 ✦';
+position:fixed;
+top:15px;
+right:20px;
+font-size:1.5rem;
+letter-spacing:12px;
+animation:blink 2s infinite;
+z-index:1000;
+}
+
+.gallery-item::after{
+content:'✦';
+position:absolute;
+top:15px;
+right:20px;
+font-size:2rem;
+color:#fff;
+text-shadow:0 0 15px white;
+animation:float 2s ease-in-out infinite;
+}
+
+@media(max-width:768px){
+.hero-title{
+font-size:4.5rem;
+}
+
+.section-title{
+font-size:3rem;
+}
+
+.about-box{
+padding:30px;
+}
+
+nav{
+width:90%;
+}
+}
+</style>
+</head>
+<body>
+<div class="diamonds"></div>
+
+<div class="pattern"></div>
+
+<nav>
+<ul>
+<li><a href="#about">Apie</a></li>
+<li><a href="#gallery">Galerija</a></li>
+<li><a href="#icons">Ikonos</a></li>
+<li><a href="#contacts">Kontaktai</a></li>
+</ul>
+</nav>
+
+<header>
+<h1 class="hero-title">Mada</h1>
+<p class="hero-text">
+Kur nėriniai susitinka su chaosu, o podiumas tampa gyvenimo būdu. Šis puslapis įkvėptas diva energy, vintage glamour, Pinterest estetikos ir naujausių 2026 fashion trendų ✧
+</p>
+<div class="sparkles">✦ 👠 ✦ 💎 ✦ 🖤 ✦</div>
+</header>
+
+<section id="about">
+<h2 class="section-title">Mados Visata</h2>
+<div class="about-box">
+<p>
+2026 metų mada pilna kontrastų — sheer audiniai, nėriniai, balletcore, oversized siluetai, metallic textures ir soft luxury estetika. Šiuo metu itin populiarūs ilgi sluoksniuoti sijonai, korsetinės detalės, tinkleliai, kaspinai, animal printai ir minimalistinis old money glam. Podiumuose dominuoja romantika sumaišyta su futurizmu.
+</p>
+
+<div class="trend-list">
+<div class="trend-card">
+<h3>Balletcore</h3>
+<p>Satino kaspinai, pastelės, balerinos vibes ir subtilus girlhood aesthetic.</p>
+</div>
+
+<div class="trend-card">
+<h3>Soft Glam</h3>
+<p>Glossy makeup, perlai, lace, ilgos pirštinės ir iconic diva energy.</p>
+</div>
+
+<div class="trend-card">
+<h3>Street Luxury</h3>
+<p>Oversized švarkai, chunky aksesuarai ir effortless cool deriniai.</p>
+</div>
+
+<div class="trend-card">
+<h3>Vintage Romance</h3>
+<p>Nėriniai, velvetas, senovinis glamour ir dreamy siluetai.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="section-title">Ikoniška Galerija</h2>
+
+<div class="gallery">
+
+<!-- ALL PHOTOS DIFFERENT -->
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=1200&auto=format&fit=crop','Sidabrinis Podiumas','High fashion editorials, silver glam and luxury magazine vibes ✨')">
+<img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Paris Glam</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop','Podiumo Karalienė','Modernūs podiumai, couture energija ir diva aura 👠')">
+<img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Runway Queen</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop','Gatvės Diva','Oversized deriniai ir modelių off-duty stilius 🖤')">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Street Diva</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1495385794356-15371f348c31?q=80&w=1200&auto=format&fit=crop','Nėrinių Sapnas','Subtilūs nėriniai, švelnios tekstūros ir romantika 🤍')">
+<img src="https://images.unsplash.com/photo-1495385794356-15371f348c31?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Lace Dream</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?q=80&w=1200&auto=format&fit=crop','Žurnalo Estetika','Mados žurnalų estetika ir prabangūs deriniai ✦')">
+<img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Editorial Mood</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop','Naktinis Glamūras','Blizgesys, juodos suknelės ir vidurnakčio elegancija 🌙')">
+<img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Night Glam</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop','Vintažinė Mūza','Senojo Holivudo glamour susitinka su modernia mada 🎞️')">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Vintage Muse</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+<div class="gallery-item" onclick="openPopup('https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?q=80&w=1200&auto=format&fit=crop','Rožinė Fantazija','Blizgios lūpos, stipri feminine energija ir IT girl vibes 💕')">
+<img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?q=80&w=1200&auto=format&fit=crop">
+<div class="overlay">
+<h2>Pink Fantasy</h2>
+<p>Spausk daugiau</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="icons">
+<h2 class="section-title">Mados Ikonos</h2>
+
+<div class="icons-grid">
+<div class="icon-card">
+<h3>Vivienne Westwood</h3>
+<p>Punk fashion karalienė, kuri sujungė chaosą ir couture.</p>
+</div>
+
+<div class="icon-card">
+<h3>Zendaya</h3>
+<p>Modern fashion icon su drąsiais red carpet lookais.</p>
+</div>
+
+<div class="icon-card">
+<h3>Bella Hadid</h3>
+<p>Y2K, streetwear ir vintage glam kombinacijų queen.</p>
+</div>
+
+<div class="icon-card">
+<h3>Audrey Hepburn</h3>
+<p>Elegancijos simbolis, įkvėpęs timeless fashion.</p>
+</div>
+</div>
+
+<div class="links">
+<a href="https://www.vogue.com" target="_blank">Vogue Lietuva</a>
+<a href="https://www.pinterest.com" target="_blank">Pinterest Įkvėpimas</a>
+<a href="https://www.harpersbazaar.com" target="_blank">Harper's Bazaar</a>
+<a href="https://www.whowhatwear.com" target="_blank">Mados Tendencijos</a>
+</div>
+</section>
+
+<section id="contacts">
+<h2 class="section-title">Kontaktai</h2>
+
+<div class="contact-box">
+<p>✦ Instagram: @fashiondivaworld</p>
+<p>✦ TikTok: @runwayangel</p>
+<p>✦ Email: glam@fashionworld.com</p>
+<p>✦ „Style is a way to say who you are without speaking.“</p>
+</div>
+</section>
+
+<footer>
+Sukurta su blizgučiais, podiumo chaosu ir diva energija ✦ 2026
+</footer>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<span class="close-btn" onclick="closePopup()">×</span>
+<img id="popup-img" src="">
+<h2 id="popup-title"></h2>
+<p id="popup-text"></p>
+</div>
+</div>
+
+<script>
+function openPopup(image,title,text){
+document.getElementById('popup').style.display='flex';
+document.getElementById('popup-img').src=image;
+document.getElementById('popup-title').innerText=title;
+document.getElementById('popup-text').innerText=text;
+}
+
+function closePopup(){
+document.getElementById('popup').style.display='none';
+}
+
+window.onclick=function(e){
+const popup=document.getElementById('popup');
+if(e.target===popup){
+popup.style.display='none';
+}
+}
+</script>
+
+</body>
+</html>
+
+
+
